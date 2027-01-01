@@ -92,7 +92,8 @@ namespace IdentityToMvc.Web.Areas.User.Controllers
                     _timingEqualizer.HashDummy(model.Input.Password);
                     var loginUrl = Url.Action(nameof(Login), "Account", new { area = "User" }, Request.Scheme) ?? string.Empty;
                     var resetUrl = Url.Action(nameof(ForgotPassword), "Account", new { area = "User" }, Request.Scheme) ?? string.Empty;
-                    _emailQueue.Enqueue(model.Input.Email, _templates.AccountAlreadyExistsSubject, _templates.AccountAlreadyExists(loginUrl, resetUrl));
+                    // To the address of the account, not the typed one: look-alike characters can normalize to the same address
+                    _emailQueue.Enqueue(existing.Email!, _templates.AccountAlreadyExistsSubject, _templates.AccountAlreadyExists(loginUrl, resetUrl));
                     return RedirectToAction(nameof(RegisterConfirmation), "Account", new { area = "User", email = model.Input.Email, returnUrl = model.ReturnUrl });
                 }
 
@@ -264,7 +265,8 @@ namespace IdentityToMvc.Web.Areas.User.Controllers
                 new { area = "User", code, activate = true },
                 protocol: Request.Scheme) ?? string.Empty;
 
-            _emailQueue.Enqueue(model.Input.Email, _templates.FinishSetupSubject, _templates.FinishSetup(callbackUrl));
+            // To the address of the account, not the typed one: look-alike characters can normalize to the same address
+            _emailQueue.Enqueue(user.Email!, _templates.FinishSetupSubject, _templates.FinishSetup(callbackUrl));
 
             this.StatusSuccess(sentMessage);
             return RedirectToAction(nameof(ResendEmailConfirmation), "Account", new { area = "User" });
@@ -430,7 +432,8 @@ namespace IdentityToMvc.Web.Areas.User.Controllers
                     new { area = "User", code },
                     protocol: Request.Scheme) ?? string.Empty;
 
-                _emailQueue.Enqueue(model.Input.Email, _templates.ResetPasswordSubject, _templates.ResetPassword(callbackUrl));
+                // To the address of the account, not the typed one: look-alike characters can normalize to the same address
+                _emailQueue.Enqueue(user.Email!, _templates.ResetPasswordSubject, _templates.ResetPassword(callbackUrl));
 
                 return RedirectToAction(nameof(ForgotPasswordConfirmation), "Account", new { area = "User" });
             }
@@ -550,7 +553,8 @@ namespace IdentityToMvc.Web.Areas.User.Controllers
                 var code = await _userManager.GenerateUserTokenAsync(user, TokenOptions.DefaultProvider, UnlockTokenPurpose);
                 var callbackUrl = Url.Action(nameof(Unlock), "Account",
                     new { area = "User", userId = user.Id, code = TokenEncoder.Encode(code) }, Request.Scheme) ?? string.Empty;
-                _emailQueue.Enqueue(email, _templates.UnlockAccountSubject, _templates.UnlockAccount(callbackUrl));
+                // To the address of the account, not the typed one: look-alike characters can normalize to the same address
+                _emailQueue.Enqueue(user.Email!, _templates.UnlockAccountSubject, _templates.UnlockAccount(callbackUrl));
 #endif
             }
         }

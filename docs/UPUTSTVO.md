@@ -878,6 +878,7 @@ Vrednosti koje se menjaju u kodu (`Program.cs`, osim ako nije drugačije naveden
 - [ ] **SMTP radi** - pošalji sebi test (registracija ili "Forgot password").
 - [ ] Migracije su primenjene na produkcionu bazu (`dotnet ef database update` ili SQL skripta: `dotnet ef migrations script`).
 - [ ] Ako postoji reverse proxy - upisan je u `Security:KnownProxies`.
+- [ ] **.NET na serveru je ažuran** (10.0.16 ili noviji). Deo bezbednosnih ispravki je u samom .NET-u na serveru, pa novi NuGet paketi nisu dovoljni.
 - [ ] Ako se koriste passkey-ovi na više poddomena - podešen `Security:PasskeyServerDomain`.
 - [ ] Google/Facebook: u njihovim konzolama upisana je adresa povratka `https://tvojsajt/signin-google` odnosno `/signin-facebook`.
 - [ ] Logovi se čuvaju i prate (audit log - traži `Security audit:`).
