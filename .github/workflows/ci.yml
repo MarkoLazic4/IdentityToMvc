@@ -37,7 +37,7 @@ jobs:
 
       - name: The migrations match the model
         run: |
-          dotnet tool install --global dotnet-ef --version 10.0.12
+          dotnet tool install --global dotnet-ef --version 10.0.16
           dotnet ef migrations has-pending-model-changes --project IdentityToMvc.Web --no-build --configuration Release
 
       - name: Vulnerable packages

@@ -61,7 +61,7 @@ Put it below this line (in the same block): `<!-- Database provider -->`
 
 ```xml
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="10.0.12" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="10.0.16" />
   </ItemGroup>
 ```
 
