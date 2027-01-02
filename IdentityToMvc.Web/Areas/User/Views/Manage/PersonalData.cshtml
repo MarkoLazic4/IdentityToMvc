@@ -13,7 +13,7 @@
             <p>@L["Get a JSON file with everything stored about your account."]</p>
         </div>
     </div>
-    <form id="download-data" asp-area="User" asp-controller="Manage" asp-action="DownloadPersonalData" method="post">
+    <form id="download-data" data-download asp-area="User" asp-controller="Manage" asp-action="DownloadPersonalData" method="post">
         <button class="btn btn-soft" type="submit"><i class="bi bi-filetype-json me-1"></i> @L["Download"]</button>
     </form>
 </div>

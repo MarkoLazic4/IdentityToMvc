@@ -209,7 +209,7 @@ Sve je u folderu `IdentityToMvc.Web`.
 | `Views/Shared/_Layout.cshtml` | Zajednički okvir svih stranica. |
 | `Views/Shared/_LoginPartial.cshtml` | Desni deo gornje trake: "Log in / Sign up" ili meni prijavljenog korisnika. |
 | `wwwroot/css/site.css` | Boje, tema (svetla/tamna), izgled kartica i dugmadi. |
-| `wwwroot/js/site.js` | Tema, prikaži/sakrij lozinku, jačina lozinke, kopiranje, potvrde. |
+| `wwwroot/js/site.js` | Tema, prikaži/sakrij lozinku, jačina lozinke, kopiranje, potvrde, slanje forme samo jednom i kad se klikne dvaput. |
 | `wwwroot/js/passkeys.js` | Komunikacija browsera sa otiskom prsta / Face ID-om. |
 | `wwwroot/js/site.qrcode.js` | Crta QR kod za 2FA. |
 | `wwwroot/lib/` | Tuđe biblioteke: Bootstrap (izgled), Bootstrap Icons (ikonice), jQuery i validacija, qrcodejs. |
