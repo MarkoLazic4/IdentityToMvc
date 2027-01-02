@@ -115,6 +115,15 @@
         });
     });
 
+    // ---------- Keep the first click on a submit button ----------
+    // Pressing the button takes the focus from the field. The field is then checked again, its error message
+    // comes or goes, and the button moves away from under the mouse before the click is complete.
+    // The form is checked on submit anyway, so the field can keep the focus.
+    document.addEventListener('mousedown', function (event) {
+        var button = event.target.closest && event.target.closest('button, input[type="submit"]');
+        if (button && button.type === 'submit' && button.form) event.preventDefault();
+    });
+
     // ---------- Confirm dangerous actions ----------
     document.querySelectorAll('form[data-confirm]').forEach(function (form) {
         form.addEventListener('submit', function (event) {
@@ -123,4 +132,22 @@
             }
         });
     });
+
+    // ---------- Send a form only once ----------
+    // On a slow connection a second click would send it twice: the password changes, and the answer is an error.
+    // This runs after the handlers of the form itself, so a form that was stopped there is not counted as sent.
+    var sent = [];
+    document.addEventListener('submit', function (event) {
+        var form = event.target;
+        if (event.defaultPrevented || (form.getAttribute('method') || '').toLowerCase() !== 'post' || form.hasAttribute('data-download')) return;
+        if (sent.indexOf(form) >= 0) {
+            event.preventDefault();
+            return;
+        }
+        sent.push(form);
+        // The page normally goes away. If the person stopped it from loading, the form can be sent again.
+        setTimeout(function () { sent = sent.filter(function (f) { return f !== form; }); }, 15000);
+    });
+    // The Back button can show this page again exactly as it was left
+    window.addEventListener('pageshow', function () { sent = []; });
 })();
